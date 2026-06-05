@@ -1,0 +1,452 @@
+/* ============================================
+   SIMULADOR CRÉDITO PERSONAL BANAMEX
+   Estilo institucional fiel al original
+   ============================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --azul:         #002F6C;
+  --azul-mid:     #003D8F;
+  --azul-claro:   #d6e4f7;
+  --rojo:         #CC0000;
+  --amarillo:     #FFFF99;
+  --amarillo-inp: #FFFACD;
+  --blanco:       #ffffff;
+  --gris-fondo:   #f4f4f4;
+  --gris-borde:   #c8c8c8;
+  --gris-td:      #e8e8e8;
+  --verde-btn:    #1a7a3f;
+  --font-main:    'DM Sans', Arial, sans-serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--gris-fondo);
+  color: #222;
+  font-size: 13px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ──────────────────────── */
+.header {
+  background: var(--azul);
+  border-bottom: 4px solid var(--rojo);
+}
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo-image {
+  width: 110px;
+  max-width: 110px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+}
+.logo-brand {
+  display: block;
+  font-size: 22px; font-weight: 700;
+  color: var(--blanco);
+  letter-spacing: -0.5px;
+}
+.logo-product {
+  display: block;
+  font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.header-badge {
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  font-size: 11px; font-weight: 600;
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.25);
+  letter-spacing: 0.5px;
+}
+
+/* ── MAIN ─────────────────────────── */
+.main {
+  flex: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  width: 100%;
+}
+
+/* ── SECTION BAR ─────────────────── */
+.section-bar {
+  background: var(--azul);
+  color: var(--blanco);
+  font-size: 13px; font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 2px 2px 0 0;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── DATOS DEL CRÉDITO ───────────── */
+.datos-section { margin-bottom: 20px; }
+
+.datos-card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-top: none;
+  padding: 18px 24px 18px;
+}
+
+.datos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dato-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 32px;
+}
+
+.dato-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  text-align: right;
+  width: 240px;
+  min-width: 240px;
+  padding-right: 12px;
+  flex-shrink: 0;
+}
+
+.dato-label.ml { margin-left: 20px; width: auto; min-width: auto; text-align: left; }
+
+.dato-control {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.dato-control.gap { gap: 10px; }
+.dato-control.align-center { align-items: center; }
+
+/* Inputs */
+.inp-highlight {
+  background: var(--amarillo-inp) !important;
+  border: 1px solid #bba !important;
+}
+
+.inp-prefix-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gris-borde);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--blanco);
+}
+
+.inp-prefix {
+  background: #e8e8e8;
+  color: #555;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0 8px;
+  align-self: stretch;
+  display: flex; align-items: center;
+  border-right: 1px solid var(--gris-borde);
+}
+
+.inp-num {
+  font-family: var(--font-mono);
+  font-size: 13px; font-weight: 600;
+  color: #222;
+  border: none; outline: none;
+  padding: 5px 10px;
+  width: 130px;
+  background: var(--blanco);
+}
+
+.inp-num.inp-readonly {
+  background: #f0f0f0;
+  color: #003D8F;
+  font-weight: 700;
+  cursor: default;
+}
+
+.inp-num.inp-destacado {
+  background: var(--amarillo-inp);
+  color: #003D8F;
+  font-weight: 700;
+  font-size: 14px;
+  width: 110px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { opacity: 0; }
+
+.inp-texto {
+  border: 1px solid #bba;
+  border-radius: 3px;
+  padding: 5px 10px;
+  font-family: var(--font-main);
+  font-size: 13px; font-weight: 700;
+  color: #222;
+  width: 300px;
+  outline: none;
+}
+
+.inp-select {
+  border: 1px solid var(--gris-borde);
+  border-radius: 3px;
+  padding: 5px 24px 5px 10px;
+  font-family: var(--font-main);
+  font-size: 13px; font-weight: 600;
+  color: #222;
+  background: var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23555'/%3E%3C/svg%3E") no-repeat right 8px center;
+  background-size: 10px;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  min-width: 110px;
+}
+
+.inp-suffix-txt {
+  font-weight: 700; font-size: 13px;
+  color: #444; margin-left: 2px;
+}
+
+.inp-cat { max-width: 90px; }
+
+.dato-nota {
+  font-size: 11px; color: #444;
+  background: #fff3cd;
+  border: 1px solid #f0c040;
+  border-radius: 3px;
+  padding: 4px 10px;
+  max-width: 340px;
+  line-height: 1.4;
+}
+
+/* ── BOTONES ──────────────────────── */
+.botones-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.btn-primary {
+  background: var(--azul);
+  color: var(--blanco);
+  border: none; border-radius: 4px;
+  padding: 8px 28px;
+  font-family: var(--font-main);
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--azul-mid); }
+
+.btn-secondary {
+  background: #999;
+  color: var(--blanco);
+  border: none; border-radius: 4px;
+  padding: 8px 22px;
+  font-family: var(--font-main);
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: #777; }
+
+/* ── NOTAS ────────────────────────── */
+.notas-section { margin-bottom: 24px; }
+
+.notas-body {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid var(--gris-borde);
+  border-top: none;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+}
+.notas-body p {
+  font-size: 12px;
+  color: #444;
+  line-height: 1.45;
+}
+.nota-destacada {
+  color: var(--rojo) !important;
+  font-weight: 700 !important;
+}
+
+/* ── COTIZACIÓN HEADER ────────────── */
+.cotizacion-header-card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  padding: 18px 24px 14px;
+  margin-bottom: 0;
+}
+
+.cot-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--azul);
+}
+.cot-brand {
+  font-size: 22px; font-weight: 700;
+  color: var(--azul);
+}
+.cot-titulo {
+  font-size: 16px; font-weight: 700;
+  color: var(--azul);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cot-datos {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.cot-col { display: flex; flex-direction: column; gap: 5px; }
+.cot-col p { font-size: 13px; color: #333; }
+.cot-col p strong { color: var(--azul); }
+.cot-col.right { text-align: right; }
+
+/* ── TABLA AMORTIZACIÓN ───────────── */
+.table-container {
+  overflow-x: auto;
+  border: 1px solid var(--gris-borde);
+  border-top: none;
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  font-size: 12px;
+}
+
+thead tr {
+  background: var(--azul);
+}
+thead th {
+  color: var(--blanco);
+  font-size: 11px; font-weight: 700;
+  padding: 9px 10px;
+  text-align: right;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+thead th:first-child { text-align: center; }
+thead th:last-child { border-right: none; }
+
+tbody tr { border-bottom: 1px solid #ddd; }
+tbody tr:hover { background: var(--azul-claro); }
+tbody tr:nth-child(even) { background: #f9f9f9; }
+tbody tr:nth-child(even):hover { background: var(--azul-claro); }
+
+tbody td {
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #333;
+  text-align: right;
+  white-space: nowrap;
+  border-right: 1px solid #e4e4e4;
+}
+tbody td:first-child {
+  text-align: center;
+  font-family: var(--font-main);
+  font-weight: 700;
+  color: var(--azul);
+  width: 50px;
+}
+/* Pago Mensual Total destacado */
+tbody td:nth-child(7) {
+  font-weight: 700;
+  color: var(--azul);
+}
+/* Columna Prepagos: editable */
+tbody td:last-child {
+  background: var(--amarillo-inp);
+  border-right: none;
+}
+tbody td:last-child input {
+  width: 90px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: right;
+  outline: none;
+  color: #333;
+  padding: 0;
+}
+
+.table-footer-btns {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 0;
+}
+
+.btn-export {
+  background: var(--verde-btn);
+  color: var(--blanco);
+  border: none; border-radius: 4px;
+  padding: 8px 20px;
+  font-family: var(--font-main);
+  font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-export:hover { background: #145c2f; }
+
+/* ── FOOTER ──────────────────────── */
+.footer {
+  background: var(--azul);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 11px;
+  line-height: 1.8;
+  border-top: 3px solid var(--rojo);
+}
+.footer-note { font-size: 10px; color: rgba(255,255,255,0.35); }
+
+/* ── ANIMACIÓN ───────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#cotizacion-section { animation: fadeIn 0.35s ease both; }
+.cotizacion-oculta { display: none; }
+
+/* ── RESPONSIVE ──────────────────── */
+@media (max-width: 700px) {
+  .dato-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .dato-label { text-align: left; width: 100%; padding-right: 0; }
+  .cot-datos { flex-direction: column; }
+  .header-badge { display: none; }
+}
