@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crédito Personal Banamex — Simulador</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══ HEADER ══════════════════════════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="https://centrosantafe.com.mx/cdn/shop/files/180_medium.png?v=16916" alt="Banamex" class="logo-image">
+        <div>
+          <span class="logo-brand">citibanamex</span>
+          <span class="logo-product">CRÉDITO PERSONAL BANAMEX y TOP UP</span>
+        </div>
+      </div>
+      <div class="header-badge">Simulador Financiero</div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ══ DATOS DEL CRÉDITO ════════════════════ -->
+    <section class="datos-section">
+      <div class="section-bar">DATOS DEL CRÉDITO</div>
+      <div class="datos-card">
+
+        <div class="datos-grid">
+
+          <!-- Nombre -->
+          <div class="dato-row">
+            <label class="dato-label">Nombre del cliente:</label>
+            <div class="dato-control">
+              <input type="text" id="nombre" class="inp-texto inp-highlight" placeholder="Nombre del cliente" maxlength="80">
+            </div>
+          </div>
+
+          <!-- Monto autorizado -->
+          <div class="dato-row">
+            <label class="dato-label">Monto autorizado:</label>
+            <div class="dato-control gap">
+              <div class="inp-prefix-wrap">
+                <span class="inp-prefix">$</span>
+                <input type="number" id="monto" class="inp-num inp-highlight" value="" min="1000" step="1000" placeholder="0">
+              </div>
+              <span class="dato-nota">El monto otorgado puede variar dependiendo de la capacidad de pago del cliente</span>
+            </div>
+          </div>
+
+          <!-- Comisión -->
+          <div class="dato-row">
+            <label class="dato-label">Comisión por apertura con IVA:</label>
+            <div class="dato-control gap">
+              <select id="comision-pct" class="inp-select" title="Comisión por apertura con IVA">
+                <option value="0">0%</option>
+                <option value="1" selected>1%</option>
+                <option value="2">2%</option>
+                <option value="3">3%</option>
+                <option value="4">4%</option>
+                <option value="5">5%</option>
+              </select>
+              <div class="inp-prefix-wrap">
+                <span class="inp-prefix">$</span>
+                <input type="text" id="comision-monto" class="inp-num inp-readonly" readonly placeholder="0.00">
+              </div>
+            </div>
+          </div>
+
+          <!-- Total a financiar -->
+          <div class="dato-row">
+            <label class="dato-label">Total a financiar:</label>
+            <div class="dato-control">
+              <div class="inp-prefix-wrap">
+                <span class="inp-prefix">$</span>
+                <input type="text" id="total-financiar" class="inp-num inp-readonly" readonly placeholder="0.00">
+              </div>
+            </div>
+          </div>
+
+          <!-- Plazo -->
+          <div class="dato-row">
+            <label class="dato-label">Plazo del crédito:</label>
+            <div class="dato-control">
+              <select id="plazo" class="inp-select" title="Plazo del crédito">
+                <option value="12">12 meses</option>
+                <option value="24">24 meses</option>
+                <option value="36" selected>36 meses</option>
+                <option value="48">48 meses</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tasa + Pago por mil -->
+          <div class="dato-row">
+            <label class="dato-label">Tasa de interés anual:</label>
+            <div class="dato-control gap align-center">
+              <select id="tasa" class="inp-select" title="Tasa de interés anual">
+                <option value="20">20%</option>
+                <option value="25" selected>25%</option>
+                <option value="30">30%</option>
+                <option value="34">34%</option>
+                <option value="40">40%</option>
+                <option value="45">45%</option>
+                <option value="50">50%</option>
+              </select>
+              <span class="dato-label ml">Pago por mil:</span>
+              <div class="inp-prefix-wrap">
+                <span class="inp-prefix">$</span>
+                <input type="text" id="pago-por-mil" class="inp-num inp-readonly inp-destacado" readonly placeholder="0.00">
+              </div>
+            </div>
+          </div>
+
+          <!-- CAT -->
+          <div class="dato-row">
+            <label class="dato-label">CAT (Costo Anual Total):</label>
+            <div class="dato-control gap align-center">
+              <input type="number" id="cat" class="inp-num inp-highlight inp-cat" value="" min="0" max="500" step="0.1" placeholder="0">
+              <span class="inp-suffix-txt">%</span>
+              <span class="dato-nota">La tasa de interés es de referencia, la tasa se otorga en base a evaluación crediticia</span>
+            </div>
+          </div>
+
+        </div><!-- /datos-grid -->
+
+        <!-- Botones -->
+        <div class="botones-row">
+          <button id="btn-cotizar" class="btn-primary">Ver Tabla</button>
+          <button id="btn-limpiar" class="btn-secondary">Limpiar</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ NOTAS ════════════════════════════════ -->
+    <section class="notas-section">
+      <div class="section-bar">Notas:</div>
+      <div class="notas-body">
+        <p class="nota-destacada">• Recuerda que Top Up <u>no</u> cobra comisión por apertura (0%).</p>
+        <p>• Campos amarillos son para captura de datos, solo da doble clic para comenzar a capturar.</p>
+        <p>• Para el uso correcto deberás activar las macros o disminuir el nivel de seguridad de tu PC.</p>
+        <p>• Elige la comisión, el plazo y la tasa de referencia desplegando los combos (presiona la flecha).</p>
+        <p>• La tasa de interés es de referencia, ésta se otorgará en base a evaluación crediticia.</p>
+        <p>• El monto otorgado puede variar dependiendo de la capacidad de pago del cliente.</p>
+        <p>• En la tabla de cotización puedes capturar pagos anticipados y ver cómo disminuye tu mensualidad.</p>
+        <p>• Para ver tu cotización presiona el botón <strong>Ver Tabla.</strong></p>
+      </div>
+    </section>
+
+    <!-- ══ TABLA COTIZACIÓN ══════════════════════ -->
+    <section id="cotizacion-section" class="cotizacion-oculta">
+
+      <div class="cotizacion-header-card">
+        <div class="cot-logo-row">
+          <span class="cot-brand">citibanamex</span>
+          <span class="cot-titulo">CRÉDITO PERSONAL BANAMEX</span>
+        </div>
+        <div class="cot-datos">
+          <div class="cot-col">
+            <p>Nombre del cliente: <strong id="cot-nombre">—</strong></p>
+            <p>Plazo: <strong id="cot-plazo">—</strong></p>
+            <p>Tasa de interés: <strong id="cot-tasa">—</strong> &nbsp;&nbsp; Pago por mil: <strong id="cot-ppm">—</strong></p>
+            <p>Monto a financiar: <strong id="cot-monto">—</strong></p>
+            <p>Comisión por apertura con IVA: <strong id="cot-comision">—</strong></p>
+            <p>Total a financiar: <strong id="cot-total">—</strong></p>
+            <p>CAT (Costo Anual Total): <strong id="cot-cat">—</strong></p>
+          </div>
+          <div class="cot-col right">
+            <p>Fecha de elaboración: <strong id="cot-fecha">—</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla -->
+      <div class="section-bar">Cotización</div>
+      <div class="table-container">
+        <table id="tabla-amort">
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th>Saldo de Capital</th>
+              <th>Pago a Capital</th>
+              <th>Pago de Interés Ordinarios</th>
+              <th>Pago Fijo Mensual</th>
+              <th>Pago IVA Intereses*</th>
+              <th>Pago Mensual Total**</th>
+              <th>Prepagos</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Simulador académico · Desarrollo Web Integral · 9° Cuatrimestre</p>
+    <p class="footer-note">Resultados ilustrativos. Amortización constante (capital fijo) + IVA 16% sobre intereses.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
